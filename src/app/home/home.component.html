@@ -7,4 +7,7 @@
     <app-loader [isLoading]="isLoading"></app-loader>
     <q [hidden]="isLoading">{{ quote }}</q>
   </div>
+  <pre>
+    {{item | json}}
+  </pre>
 </div>
