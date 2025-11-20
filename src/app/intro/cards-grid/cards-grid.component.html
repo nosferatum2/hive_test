@@ -1,0 +1,46 @@
+<div class="cards-grid" [attr.data-columns]="columns">
+  <div class="cards-grid__list" role="list" aria-label="Content cards">
+    <ng-container *ngFor="let card of cards; trackBy: trackById">
+      <a
+        *ngIf="card.url; else notClickableCard"
+        [href]="card.url"
+        class="cards-grid__link"
+        [attr.aria-label]="'Go to ' + card.title"
+      >
+        <article class="cards-grid__card" role="listitem">
+          <div class="cards-grid__media">
+            <img
+              *ngIf="card.image"
+              class="cards-grid__image"
+              [src]="card.image"
+              [attr.alt]="card.alt || card.title"
+              loading="lazy"
+            />
+          </div>
+          <h3
+            [ngClass]="'cards-grid__title--' + (card.titleAlign || 'center')"
+            class="cards-grid__title"
+          >{{ card.title }}</h3>
+        </article>
+      </a>
+
+      <ng-template #notClickableCard>
+        <article class="cards-grid__card" role="listitem">
+          <div class="cards-grid__media">
+            <img
+              *ngIf="card.image"
+              class="cards-grid__image"
+              [src]="card.image"
+              [attr.alt]="card.alt || card.title"
+              loading="lazy"
+            />
+          </div>
+          <h3
+            [ngClass]="'cards-grid__title--' + (card.titleAlign || 'center')"
+            class="cards-grid__title"
+          >{{ card.title }}</h3>
+        </article>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

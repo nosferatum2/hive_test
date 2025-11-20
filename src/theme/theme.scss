@@ -2,3 +2,30 @@
  * Global application theme.
  * Framework overrides and customization goes here.
  */
+
+$bg-primary: #9F9F9F;
+$bg-secondary: #D9D9D9; // cards
+$bg-tertiary: #FFFFFF; // intro logo background
+$text-primary: #9F9F9F;
+$text-secondary: #777777;
+$text-tertiary: #C8C8C8;
+$text-hover: #CCCCCC;
+$active-indicator: #aaa;
+
+body {
+  background-color: $bg-tertiary;
+  color: $text-primary;
+}
+
+header, footer {
+  background-color: $bg-secondary;
+  color: $text-primary;
+}
+
+a {
+  font-size: 1.3rem;
+  color: $text-primary;
+  &:hover {
+    color: $text-hover;
+  }
+}
