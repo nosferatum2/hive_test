@@ -1,6 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoaderComponent } from './loader.component';
+import { LoaderComponent } from '@app/@shared';
 
 describe('LoaderComponent', () => {
   let component: LoaderComponent;

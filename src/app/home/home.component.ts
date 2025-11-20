@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { finalize } from 'rxjs/operators';
 
 import { QuoteService } from './quote.service';
+import { weatherItemMock } from '@app/home/weatherItemMock';
+import { WeatherItemModel } from '@shared/model/weather.model';
 
 @Component({
   selector: 'app-home',
@@ -11,6 +13,7 @@ import { QuoteService } from './quote.service';
 export class HomeComponent implements OnInit {
   quote: string | undefined;
   isLoading = false;
+  item: WeatherItemModel = weatherItemMock;
 
   constructor(private quoteService: QuoteService) {}
 
