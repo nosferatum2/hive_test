@@ -1,0 +1,8 @@
+@import "./theme";
+
+// Font family
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
+
+// Set the default body font
+$body-font-family: $font-family-sans-serif !default;
+$body-color: $bg-primary !default;

@@ -1,0 +1,32 @@
+<div class="twitter-feed">
+  <article
+    *ngFor="let tweet of tweets; trackBy: trackById"
+    class="twitter-feed__tweet"
+  >
+     <div class="tweet__header">
+      <img
+        [src]="tweet.avatar"
+        alt="Avatar"
+        class="tweet__avatar"
+      />
+      <div class="tweet__user-block">
+        <h6 class="tweet__user">{{ tweet.user }}</h6>
+        <p class="tweet__content">{{ tweet.content }}</p>
+      </div>
+    </div>
+
+    <ngb-carousel
+      *ngIf="tweet.images?.length"
+      [interval]="0"
+      class="tweet__carousel"
+    >
+      <ng-template ngbSlide *ngFor="let img of tweet.images">
+        <img [src]="img" alt="tweet image" class="tweet__carousel-img" />
+      </ng-template>
+    </ngb-carousel>
+
+    <small class="tweet__timestamp">
+      {{ tweet.timestamp | date:'short' }}
+    </small>
+  </article>
+</div>

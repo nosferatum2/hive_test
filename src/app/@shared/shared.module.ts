@@ -1,11 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { LoaderComponent } from './loader/loader.component';
+import { LoaderComponent } from '@shared/components/loader/loader.component';
+import { CarouselComponent } from '@shared/components/carousel/carousel.component';
+import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
-  imports: [CommonModule],
-  declarations: [LoaderComponent],
-  exports: [LoaderComponent],
+  imports: [CommonModule, NgbCarouselModule],
+  declarations: [LoaderComponent, CarouselComponent],
+  exports: [LoaderComponent, CarouselComponent],
 })
 export class SharedModule {}
