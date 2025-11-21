@@ -18,7 +18,6 @@ export class CarouselComponent {
   activeIndex = 0;
 
   onSlide(event: NgbSlideEvent) {
-    console.log(event);
     this.activeIndex = +event.current.replace('ngb-slide-', '');
   }
 }
