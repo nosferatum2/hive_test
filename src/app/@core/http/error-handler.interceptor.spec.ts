@@ -4,14 +4,15 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { HTTP_INTERCEPTORS, HttpClient } from '@angular/common/http';
 
 import { ErrorHandlerInterceptor } from './error-handler.interceptor';
+import { Router } from '@angular/router';
 
 describe('ErrorHandlerInterceptor', () => {
   let errorHandlerInterceptor: ErrorHandlerInterceptor;
   let http: HttpClient;
   let httpMock: HttpTestingController;
 
-  function createInterceptor() {
-    errorHandlerInterceptor = new ErrorHandlerInterceptor();
+  function createInterceptor(router: Router) {
+    errorHandlerInterceptor = new ErrorHandlerInterceptor(router);
     return errorHandlerInterceptor;
   }
 
@@ -22,8 +23,15 @@ describe('ErrorHandlerInterceptor', () => {
         {
           provide: HTTP_INTERCEPTORS,
           useFactory: createInterceptor,
+          deps: [Router],
           multi: true,
         },
+        {
+          provide: Router,
+          useValue: {
+            navigate: jasmine.createSpy('navigate'),
+          }
+        }
       ],
     });
 
@@ -41,8 +49,9 @@ describe('ErrorHandlerInterceptor', () => {
     // but you should replace it by actual behavior in your app
     spyOn(ErrorHandlerInterceptor.prototype as any, 'errorHandler').and.callThrough();
 
+    const url = '/toto'
     // Act
-    http.get('/toto').subscribe(
+    http.get(url).subscribe(
       () => fail('should error'),
       () => {
         // Assert
@@ -50,9 +59,11 @@ describe('ErrorHandlerInterceptor', () => {
       }
     );
 
-    httpMock.expectOne({}).flush(null, {
+    const req = httpMock.expectOne(url);
+    expect(req.request.method).toBe('GET');
+    req.flush(null, {
       status: 404,
-      statusText: 'error',
+      statusText: 'Not Found',
     });
   });
 });
