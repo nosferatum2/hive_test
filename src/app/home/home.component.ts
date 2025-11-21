@@ -4,6 +4,7 @@ import { finalize } from 'rxjs/operators';
 import { QuoteService } from './quote.service';
 import { weatherItemMock } from '@app/home/weatherItemMock';
 import { WeatherItemModel } from '@shared/model/weather.model';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-home',
@@ -17,7 +18,10 @@ export class HomeComponent implements OnInit {
   loremMock =
     'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Beatae eligendi eum excepturi facilis ipsa itaque molestias nulla, pariatur perspiciatis quia quidem ratione repellat reprehenderit rerum saepe temporibus totam vel veniam?';
 
-  constructor(private quoteService: QuoteService) {}
+  constructor(
+    private quoteService: QuoteService,
+    private http: HttpClient
+  ) {}
 
   ngOnInit() {
     this.isLoading = true;
@@ -31,5 +35,9 @@ export class HomeComponent implements OnInit {
       .subscribe((quote: string) => {
         this.quote = quote;
       });
+  }
+
+  simulateErrorInterceptor() {
+    this.http.get('/not-existing').subscribe()
   }
 }
