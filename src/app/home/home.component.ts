@@ -14,6 +14,8 @@ export class HomeComponent implements OnInit {
   quote: string | undefined;
   isLoading = false;
   item: WeatherItemModel = weatherItemMock;
+  loremMock =
+    'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Beatae eligendi eum excepturi facilis ipsa itaque molestias nulla, pariatur perspiciatis quia quidem ratione repellat reprehenderit rerum saepe temporibus totam vel veniam?';
 
   constructor(private quoteService: QuoteService) {}
 
