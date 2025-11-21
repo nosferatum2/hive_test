@@ -1,15 +1,16 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { Shell } from '@app/shell/shell.service';
 import { marker } from '@biesbjerg/ngx-translate-extract-marker';
+import { HasAccessTokenGuard } from '@app/auth/has-access-token.guard';
 
 const routes: Routes = [
   Shell.childRoutes([
     {
       path: 'intro',
-      loadChildren: () =>
-        import('./intro/intro.module').then((m) => m.IntroModule),
+      loadChildren: () => import('./intro/intro.module').then((m) => m.IntroModule),
       data: { title: marker('Intro') },
+      canLoad: [HasAccessTokenGuard],
     },
   ]),
   // Fallback when no prior route is matched
